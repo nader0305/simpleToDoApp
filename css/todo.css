@@ -1,0 +1,215 @@
+:root {
+  --color-primary: #800000;
+  --color-secondary: #ff0000;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  min-height: 100vh;
+  position: relative;
+}
+body ::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 300px;
+  background-color: var(--color-primary);
+  z-index: -1;
+}
+.todoForm {
+  max-width: 750px;
+}
+.title h1 {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 7px;
+}
+.title button {
+  background: none;
+  border: none;
+  color: white;
+}
+
+.todo-body {
+  background-color: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.todoInput {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+  padding: 20px;
+  background-color: white;
+}
+.todoInput input[type="text"] {
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.todoInput #addTask {
+  width: 30px;
+  height: 30px;
+  background-color: transparent;
+  border: 1px solid var(--color-primary);
+  transition: all 0.3s ease-in-out;
+}
+.todoInput #addTask:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+.todoInput button {
+  color: var(--color-primary);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+.todoInput input[type="text"]:focus {
+  outline: none;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 10px;
+  cursor: pointer;
+  border: 2px solid #ccc;
+  background-color: white;
+}
+input[type="checkbox"]:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  display: block;
+  text-align: center;
+  color: white;
+  font-size: 12px;
+  line-height: 16px;
+}
+input[type="checkbox"]:checked ~  label {
+  text-decoration: line-through;
+  color: var(--color-secondary);
+}
+.todo-item {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  padding: 20px;
+}
+.todo-item label {
+  flex: 1;
+  font-size: 18px;
+}
+.todo-item button {
+  color: #777;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+}
+
+.todo-item button:hover {
+  color: var(--color-primary);
+}
+.todo-item button {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin-left: 10px;
+}
+.footer {
+  padding: 20px;
+}
+
+ul.filterTodos li a {
+  display: block;
+  color: #777;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: all 0.3s ease-in-out;
+}
+ul.filterTodos li a:hover {
+  color: var(--color-primary);
+  background-color: #f5f5f5;
+}
+ul.filterTodos li a.active {
+  color: white;
+  background-color: var(--color-primary);
+}
+.clearCompleted {
+  color: white;
+  border: none;
+  background-color: var(--color-primary);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: all 0.3s ease-in-out;
+}
+.clearCompleted:hover {
+  background-color: #852929;
+}
+
+/* Dark theme styles */
+body.dark-theme {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+body.dark-theme::before {
+  background-color: #2d2d2d;
+}
+
+body.dark-theme .todo-body {
+  background-color: #2d2d2d;
+  color: #ffffff;
+}
+
+body.dark-theme .todoInput {
+  background-color: #2d2d2d;
+}
+
+body.dark-theme .todoInput input[type="text"] {
+  background-color: transparent;
+  color: #ffffff;
+}
+body.dark-theme .todoInput #addTask {
+  background-color: var(--color-primary);
+  color: white;
+}
+body.dark-theme .todo-item {
+  border-bottom-color: #404040;
+}
+
+body.dark-theme input[type="checkbox"] {
+  border-color: #666;
+  background-color: #404040;
+}
+
+body.dark-theme ul.filterTodos li a {
+  color: #cccccc;
+}
+
+body.dark-theme ul.filterTodos li a:hover {
+  background-color: #404040;
+}
+
+body.dark-theme .footer {
+  color: #cccccc;
+}
